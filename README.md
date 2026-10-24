@@ -1,25 +1,27 @@
-Decor
+# OReilly
+
+OReilly
 ======
 
-<a href='http://android-arsenal.com/details/1/1773'><img src='https://img.shields.io/badge/Android%20Arsenal-Decor-brightgreen.svg?style=flat'></a>
+<a href='http://android-arsenal.com/details/1/1773'><img src='https://img.shields.io/badge/Android%20Arsenal-OReilly-brightgreen.svg?style=flat'></a>
 
-*Decor* is a library that applies decorators to Android layout with additional attributes
+*OReilly* is a library that applies OReillyators to Android layout with additional attributes
 without the need to extend and create a custom View for each functionality.
 
-Decor plugs into Android's layout inflation and applies custom attributes to Views.
+OReilly plugs into Android's layout inflation and applies custom attributes to Views.
 
 If you have written a custom View like AutofitTextViewWithFont : to make a TextView resize it's text and have a specific font
 and if you want to animate it you can write a custom View like AnimatedAutofitTextViewWithFont and if there's another runtime
 custom attribute you want to add you will have to yet create another custom View.
- Decor comes to the rescue to solve this unnecessary class explosion by using a separate decorator for each functionality :
-    : AutoFitDecorator , FontDecorator, AnimateDecorator (See decorators module for examples of how to create a decorator)
+ OReilly comes to the rescue to solve this unnecessary class explosion by using a separate OReillyator for each functionality :
+    : AutoFitOReillyator , FontOReillyator, AnimateOReillyator (See OReillyators module for examples of how to create a OReillyator)
      and register them in attachBaseContext :
      
 ```java 
 @Override
 protected void attachBaseContext(Context newBase) {
-   super.attachBaseContext(DecorContextWrapper.wrap(newBase)
-           .with(Decorators.getAll()));
+   super.attachBaseContext(OReillyContextWrapper.wrap(newBase)
+           .with(OReillyators.getAll()));
 }
 ```
 ```xml
@@ -28,8 +30,8 @@ protected void attachBaseContext(Context newBase) {
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="I'm a TextView"
-        app:decorTypefaceAsset="Ubuntu-M.ttf"
-        app:decorAutoFit="true"
+        app:OReillyTypefaceAsset="Ubuntu-M.ttf"
+        app:OReillyAutoFit="true"
         tools:ignore="MissingPrefix"/>
 ```
 or with an ImageView : 
@@ -41,25 +43,25 @@ or with an ImageView :
     android:layout_width="150dp"
     android:layout_height="24dp"
     android:src="@drawable/search_vector_drawable"
-    app:decorAnimateSearch="true" />
+    app:OReillyAnimateSearch="true" />
     
-This has the advantage of reusing these decorators in other Views.
-The module decorators contains some examples of useful decorators that you can start using now,
-or write your own by extending ``` AttrsDecorator<T>``` where T is the type of the View the decor will be applied on.
+This has the advantage of reusing these OReillyators in other Views.
+The module OReillyators contains some examples of useful OReillyators that you can start using now,
+or write your own by extending ``` AttrsOReillyator<T>``` where T is the type of the View the OReilly will be applied on.
 
-If you want to apply only a subset of decorators :
+If you want to apply only a subset of OReillyators :
 
 ```java
 @Override
 protected void attachBaseContext(Context newBase) {
-    super.attachBaseContext(DecorContextWrapper.wrap(newBase)
-            .with(new FontDecorator());
+    super.attachBaseContext(OReillyContextWrapper.wrap(newBase)
+            .with(new FontOReillyator());
 }
 ```
 
 Check the samples for a working example :
 
-![](images/decor_sample.png)
+![](images/OReilly_sample.png)
 
 
 Android Studio (lint) will likely mark this XML with a warning despite being correct. You may want to add tools:ignore="MissingPrefix" to either the View itself or its parent ViewGroup to get rid of it. Also add tools namespace xmlns:tools="http://schemas.android.com/tools" to have access to "ignore" attribute.
@@ -69,13 +71,13 @@ Binaries
 
 Binaries and dependency information for Maven, Ivy, Gradle and others can be found at [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ccom.mounacheikhna).
 
-<a href='http://search.maven.org/#search%7Cga%7C1%7Ccom.mounacheikhna.decor'><img src='http://img.shields.io/maven-central/v/com.mounacheikhna/decor.svg'></a>
-<a href='http://search.maven.org/#search%7Cga%7C1%7Ccom.mounacheikhna.decorators'><img src='http://img.shields.io/maven-central/v/com.mounacheikhna/decorators.svg'></a>
+<a href='http://search.maven.org/#search%7Cga%7C1%7Ccom.mounacheikhna.OReilly'><img src='http://img.shields.io/maven-central/v/com.mounacheikhna/OReilly.svg'></a>
+<a href='http://search.maven.org/#search%7Cga%7C1%7Ccom.mounacheikhna.OReillyators'><img src='http://img.shields.io/maven-central/v/com.mounacheikhna/OReillyators.svg'></a>
 
 for Gradle:
 ```groovy
-compile 'com.mounacheikhna:decor:0.2.4'
-compile 'com.mounacheikhna:decorators:0.2.4'
+compile 'com.mounacheikhna:OReilly:0.2.4'
+compile 'com.mounacheikhna:OReillyators:0.2.4'
 ```
 
 and for Maven:
@@ -83,12 +85,12 @@ and for Maven:
 ```xml
 <dependency>
     <groupId>com.mounacheikhna</groupId>
-    <artifactId>decor</artifactId>
+    <artifactId>OReilly</artifactId>
     <version>0.2.4</version>
 </dependency>
 <dependency>
     <groupId>com.mounacheikhna</groupId>
-    <artifactId>decorators</artifactId>
+    <artifactId>OReillyators</artifactId>
     <version>0.2.4</version>
 </dependency>
 ```
@@ -96,15 +98,15 @@ and for Maven:
 and for Ivy:
 
 ```xml
-<dependency org="com.mounacheikhna" name="decor" rev="0.2.4" />
-<dependency org="com.mounacheikhna" name="decorators" rev="0.2.4" />
+<dependency org="com.mounacheikhna" name="OReilly" rev="0.2.4" />
+<dependency org="com.mounacheikhna" name="OReillyators" rev="0.2.4" />
 ```
 
 Want to help?
 =============
 
 File new issues to discuss specific aspects of the API or the implementation and to propose new
-features or add new decorators.
+features or add new OReillyators.
 
 
 Licence
